@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>设计总师 · 对比图</title>
+<style>
+  :root{
+    --ink:#101216; --panel:#171B21; --line:#232A33; --text:#ECE8DF; --muted:#8D97A5;
+    --orange:#FF5B3D; --green:#3DDC97; --red:#FF6B5A;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#000;font-family:"Noto Sans CJK SC","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased}
+  .board{width:1080px;height:1440px;background:
+      radial-gradient(700px 380px at 88% -6%, rgba(255,91,61,.16), transparent 62%),
+      radial-gradient(600px 420px at -8% 30%, rgba(61,220,151,.06), transparent 60%),
+      var(--ink);
+    color:var(--text);padding:44px 44px 28px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+
+  /* ---------- board chrome ---------- */
+  .bhead{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+  .kicker{font-size:24px;color:var(--orange);letter-spacing:.14em;font-weight:700;margin-bottom:8px}
+  .ttl{font-size:42px;font-weight:800;letter-spacing:-.01em;line-height:1.15}
+  .ask{font-size:23px;color:var(--muted);margin-top:8px}
+  .badge{font-size:20px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:8px 18px;white-space:nowrap}
+  .badge b{color:var(--text)}
+
+  .cols{display:flex;gap:36px;align-items:flex-start}
+  .col{width:480px;flex:none}
+  .colTag{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:700;margin-bottom:12px;height:38px;white-space:nowrap}
+  .colTag i{width:14px;height:14px;border-radius:50%;display:inline-block}
+  .colTag.bad{color:#FFB1A6}.colTag.bad i{background:var(--red)}
+  .colTag.good{color:#A6F0D0}.colTag.good i{background:var(--green)}
+  .colTag small{font-weight:500;font-size:18px;color:var(--muted);margin-left:2px}
+
+  .phone{width:480px;height:860px;border-radius:54px;overflow:hidden;position:relative;
+    border:1px solid rgba(255,255,255,.10);box-shadow:0 40px 70px -40px rgba(0,0,0,.9), 0 0 0 10px #1b2027, 0 0 0 11px #2b333e}
+  .sbar{height:62px;display:flex;align-items:center;justify-content:space-between;padding:16px 38px 0;font-size:21px;font-weight:700}
+  .sbar .dots{display:flex;gap:7px;align-items:center}
+  .sbar .dots i{display:block;width:9px;height:9px;border-radius:2px;background:currentColor;opacity:.75}
+  .sbar .dots i:nth-child(2){opacity:.9}.sbar .dots i:nth-child(3){opacity:1}
+
+  .diffs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:auto}
+  .diff{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 16px;display:flex;gap:14px;align-items:flex-start}
+  .diff b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:18px;color:var(--orange);padding-top:3px;flex:none}
+  .diff p{font-size:20.5px;line-height:1.42;color:#DAD5CB}
+  .diff p em{font-style:normal;color:#fff;font-weight:700}
+  .diff .x{color:#FF8D80;text-decoration:line-through;text-decoration-color:rgba(255,141,128,.55)}
+  .diff .v{color:var(--green);font-weight:700}
+
+  /* ================= BAD (裸 AI) ================= */
+  .badTheme{background:linear-gradient(160deg,#6C5CE7 0%,#4A7DFF 48%,#36C5F0 100%);color:#fff;font-weight:600}
+  .badTheme .sbar{color:#fff}
+  .badBody{padding:12px 26px 0;height:798px;position:relative;overflow:hidden}
+  .badWelcome{text-align:center;padding:2px 0 14px}
+  .badWelcome h1{font-size:36px;font-weight:900;letter-spacing:.01em}
+  .badWelcome p{font-size:20px;color:rgba(255,255,255,.78);margin-top:6px}
+  .glass{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.30);border-radius:26px;
+    padding:18px 22px;box-shadow:0 18px 40px rgba(20,20,90,.28);backdrop-filter:blur(6px)}
+  .glass .lbl{font-size:21px;color:rgba(255,255,255,.82)}
+  .glass .num{font-size:54px;font-weight:900;letter-spacing:-.01em;margin:4px 0 14px}
+  .statRow{display:flex;gap:12px}
+  .statBox{flex:1;border-radius:16px;padding:9px 8px;text-align:center;box-shadow:0 10px 22px rgba(0,0,0,.22)}
+  .statBox.s1{background:linear-gradient(180deg,#FF7A7A,#FF4D6D)}
+  .statBox.s2{background:linear-gradient(180deg,#4DA3FF,#2F6BFF)}
+  .statBox.s3{background:linear-gradient(180deg,#5BE584,#22C55E)}
+  .statBox b{display:block;font-size:22px;font-weight:900}
+  .statBox span{font-size:17px;opacity:.92}
+  .badH{font-size:24px;font-weight:800;margin:16px 4px 10px;display:flex;justify-content:space-between;align-items:center}
+  .badH span{font-size:19px;font-weight:500;opacity:.8}
+  .badActs{display:flex;gap:12px}
+  .badBtn{flex:1;height:78px;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    font-size:22px;font-weight:800;gap:2px;box-shadow:0 16px 26px rgba(0,0,0,.28)}
+  .badBtn span{font-size:28px;line-height:1}
+  .bb1{background:linear-gradient(180deg,#FFB347,#FF7A00)}
+  .bb2{background:linear-gradient(180deg,#5AD2FF,#1E9BFF)}
+  .bb3{background:linear-gradient(180deg,#C084FC,#9333EA)}
+  .badRow{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24);border-radius:20px;padding:10px 14px;
+    display:flex;align-items:center;gap:14px;margin-bottom:8px;box-shadow:0 12px 24px rgba(15,20,80,.22)}
+  .badRow .ic{width:52px;height:52px;border-radius:15px;background:rgba(255,255,255,.26);display:flex;align-items:center;justify-content:center;font-size:30px}
+  .badRow .tx{flex:1;min-width:0}
+  .badRow .tx b{display:block;font-size:22px;font-weight:800}
+  .badRow .tx span{font-size:18px;opacity:.78}
+  .badRow .amt{font-size:25px;font-weight:800}
+  .badNav{position:absolute;left:22px;right:22px;bottom:16px;height:96px;border-radius:28px;background:rgba(20,24,70,.42);
+    border:1px solid rgba(255,255,255,.24);display:flex;justify-content:space-around;align-items:center;box-shadow:0 16px 30px rgba(0,0,0,.3)}
+  .badNav div{text-align:center;font-size:17px;opacity:.86;line-height:1.25}
+  .badNav div span{display:block;font-size:28px}
+  .badNav div.on{opacity:1;font-weight:800;background:linear-gradient(180deg,#FFB347,#FF7A00);border-radius:18px;padding:6px 16px;box-shadow:0 10px 20px rgba(0,0,0,.25)}
+
+  /* bad form */
+  .badFormCard{background:#fff;border-radius:28px;padding:16px 20px 18px;box-shadow:0 24px 50px rgba(10,10,60,.35);color:#333}
+  .badField{margin-bottom:9px}
+  .badField label{display:block;font-size:18px;color:#777;margin-bottom:4px;font-weight:600}
+  .badField .inp{height:56px;border:1.5px solid #d7d7e0;border-radius:12px;background:#fafafc;display:flex;align-items:center;padding:0 16px;font-size:22px;color:#9a9aa8;font-weight:500}
+  .badField .inp.filled{color:#222}
+  .badField .err{font-size:16px;color:#ff3b30;margin-top:3px}
+  .badField .err::before{content:"⚠ ";}
+  .badFormBtns{display:flex;gap:12px;margin-top:6px}
+  .badFormBtns div{flex:1;height:60px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#fff;box-shadow:0 12px 22px rgba(30,80,220,.3)}
+  .badFormBtns .ok{background:linear-gradient(180deg,#4AA3FF,#2F6BFF)}
+  .badFormBtns .reset{background:linear-gradient(180deg,#FFB347,#FF7A00);box-shadow:0 12px 22px rgba(255,122,0,.3)}
+  .badTip{text-align:center;font-size:17px;color:rgba(255,255,255,.72);margin-top:14px}
+
+  /* bad empty */
+  .badEmptyTheme{background:#F4F6FB;color:#222;font-weight:600}
+  .badEmptyTheme .sbar{color:#222}
+  .badEmptyHead{padding:10px 0 6px;text-align:center;font-size:38px;font-weight:900;color:#2b2b3a}
+  .badEmptySub{text-align:center;font-size:20px;color:#9aa0b0;margin-bottom:26px;font-weight:500}
+  .badEmptyCard{margin:0 26px;background:#fff;border-radius:26px;padding:46px 20px 40px;text-align:center;box-shadow:0 18px 40px rgba(30,50,120,.14)}
+  .spinner{width:74px;height:74px;border-radius:50%;border:8px solid #e6e9f2;border-top-color:#2F6BFF;margin:0 auto 26px;transform:rotate(28deg)}
+  .badEmptyCard h2{font-size:32px;font-weight:800;color:#8f95a6}
+  .badEmptyCard p{font-size:21px;color:#b3b8c6;margin-top:10px;font-weight:500}
+  .badEmptyCard .back{display:inline-block;margin-top:28px;background:linear-gradient(180deg,#4AA3FF,#2F6BFF);color:#fff;font-size:23px;font-weight:800;
+    padding:16px 56px;border-radius:14px;box-shadow:0 12px 22px rgba(47,107,255,.35)}
+
+  /* ================= GOOD (设计总师) ================= */
+  .goodTheme{background:#F6F3EC;color:#1E1C19;font-weight:400}
+  .goodTheme .sbar{color:#1E1C19;font-weight:600}
+  .serif{font-family:"Noto Serif CJK SC","Noto Serif SC",serif}
+  .goodBody{padding:10px 0 0;height:798px;position:relative;overflow:hidden}
+  .gGreet{padding:8px 32px 0}
+  .gGreet .date{font-size:22px;color:#8A8276;letter-spacing:.04em}
+  .gGreet h1{font-size:44px;font-weight:700;letter-spacing:.02em;margin-top:4px;line-height:1.2}
+  .gCard{margin:18px 32px 0;background:#fff;border:1px solid #E6E0D4;border-radius:30px;padding:20px 28px 18px}
+  .gCard .lbl{font-size:22px;color:#8A8276;letter-spacing:.04em}
+  .gCard .num{font-size:62px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:2px 0 6px;font-variant-numeric:tabular-nums}
+  .gCard .sub{font-size:22px;color:#6B7B66}
+  .gBar{height:8px;border-radius:4px;background:#ECE6DA;margin-top:14px;overflow:hidden}
+  .gBar i{display:block;height:100%;width:54%;background:#D9643A;border-radius:4px}
+  .gListHead{display:flex;justify-content:space-between;align-items:baseline;padding:18px 32px 2px}
+  .gListHead b{font-size:28px;font-weight:700}
+  .gListHead span{font-size:22px;color:#8A8276}
+  .gRow{display:flex;align-items:center;gap:18px;padding:9px 32px}
+  .gRow .gIc{width:54px;height:54px;border-radius:50%;background:#EFE8DA;display:flex;align-items:center;justify-content:center;font-size:26px;color:#7A6A55;flex:none}
+  .gRow .gTx{flex:1;min-width:0}
+  .gRow .gTx b{display:block;font-size:27px;font-weight:600;line-height:1.3}
+  .gRow .gTx span{font-size:21px;color:#8A8276}
+  .gRow .gAmt{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+  .gBottom{position:absolute;left:0;right:0;bottom:0;padding:0 32px 12px;background:linear-gradient(180deg,rgba(246,243,236,0),#F6F3EC 22%)}
+  .gPrimary{height:88px;border-radius:28px;background:#1E1C19;color:#F6F3EC;display:flex;align-items:center;justify-content:center;gap:10px;font-size:28px;font-weight:600;letter-spacing:.04em}
+  .gPrimary i{width:26px;height:26px;border-radius:50%;background:#D9643A;display:inline-flex;align-items:center;justify-content:center;font-style:normal;color:#fff;font-size:22px;line-height:1}
+  .gNav{display:flex;justify-content:space-around;align-items:center;height:80px;font-size:21px;color:#A39A8C}
+  .gNav b{color:#1E1C19;font-weight:700;position:relative}
+  .gNav b::after{content:"";position:absolute;left:50%;bottom:-10px;width:8px;height:8px;border-radius:50%;background:#D9643A;transform:translateX(-50%)}
+
+  /* good form */
+  .gTop{display:flex;align-items:center;justify-content:space-between;padding:6px 32px 0;height:66px}
+  .gTop .back{font-size:46px;line-height:1;color:#1E1C19;margin-top:-6px}
+  .gTop .t{font-size:32px;font-weight:700}
+  .gTop .cancel{font-size:25px;color:#8A8276}
+  .gAmount{text-align:center;padding-top:6px}
+  .gAmount .lbl{font-size:22px;color:#8A8276;letter-spacing:.06em}
+  .gAmount .num{font-size:84px;font-weight:700;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums;display:inline-block;border-bottom:3px solid #D9643A;padding:0 8px 2px}
+  .gAmount .num small{font-size:44px;color:#8A8276;font-weight:600;margin-right:6px}
+  .gSeg{margin:20px 32px 0;height:68px;border-radius:24px;background:#ECE6DA;display:flex;padding:6px}
+  .gSeg div{flex:1;border-radius:19px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:600;color:#8A8276}
+  .gSeg div.on{background:#1E1C19;color:#F6F3EC}
+  .gLabel{font-size:25px;font-weight:700;margin:20px 32px 10px;display:flex;justify-content:space-between;align-items:baseline}
+  .gLabel span{font-size:21px;color:#8A8276;font-weight:400}
+  .gChips{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0 32px}
+  .gChip{height:68px;border-radius:22px;border:1.5px solid #E0D8C8;background:#FBF9F4;display:flex;align-items:center;justify-content:center;font-size:25px;color:#4B453B}
+  .gChip.on{border-color:#D9643A;background:#FBEBE3;color:#B44E28;font-weight:700}
+  .gNote{margin:16px 32px 0;border-bottom:1.5px solid #E0D8C8;padding-bottom:12px;display:flex;justify-content:space-between;align-items:baseline}
+  .gNote .v{font-size:26px;color:#1E1C19}
+  .gNote .c{font-size:20px;color:#A39A8C}
+  .gDate{margin:12px 32px 0;display:flex;justify-content:space-between;align-items:center;height:68px;border-top:1px solid #ECE6DA;border-bottom:1px solid #ECE6DA}
+  .gDate span{font-size:25px;color:#4B453B}
+  .gDate span small{color:#8A8276;font-size:22px;margin-right:10px}
+  .gDate b{font-size:30px;color:#A39A8C;font-weight:400}
+  .gSaveWrap{position:absolute;left:0;right:0;bottom:0;padding:0 32px 16px;background:#F6F3EC}
+  .gSave{height:88px;border-radius:28px;background:#D9643A;color:#FFF8F2;display:flex;align-items:center;justify-content:center;font-size:29px;font-weight:700;letter-spacing:.04em}
+  .gSafe{text-align:center;font-size:20px;color:#A39A8C;margin-top:10px}
+
+  /* good empty */
+  .gEmpty{padding:14px 32px 0;text-align:center}
+  .gEmpty svg{display:block;margin:0 auto 18px;width:148px;height:auto}
+  .gEmpty h2{font-size:42px;font-weight:700;letter-spacing:.02em}
+  .gEmpty p{font-size:24px;color:#7A7266;line-height:1.6;margin:12px auto 0;max-width:372px}
+  .gEmpty .act{margin-top:24px;display:flex;flex-direction:column;gap:6px;align-items:center}
+  .gEmpty .p1{width:372px;height:84px;border-radius:28px;background:#1E1C19;color:#F6F3EC;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:600}
+  .gEmpty .p2{height:58px;display:flex;align-items:center;justify-content:center;font-size:26px;color:#6B6153;padding:0 22px}
+  .gHint{margin:10px 0 0;background:#EFE9DC;border-radius:24px;padding:16px 24px;text-align:left}
+  .gHint b{display:block;font-size:24px;font-weight:700;margin-bottom:4px}
+  .gHint span{font-size:22px;color:#7A7266}
+
+  /* ---------- cover ---------- */
+  .cover{padding:54px 60px 44px;justify-content:flex-start}
+  .cover .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
+  .cover .brandline{display:flex;align-items:center;gap:14px;font-size:26px;color:#DAD5CB;font-weight:700;letter-spacing:.04em}
+  .cover .brandline i{width:36px;height:36px;border-radius:10px;background:var(--orange);display:inline-flex;align-items:center;justify-content:center;color:#1a0a05;font-style:normal;font-weight:900;font-size:23px}
+  .cover .tag{font-size:22px;color:var(--muted);border:1px solid var(--line);padding:8px 18px;border-radius:99px}
+  .cover h1{font-size:88px;line-height:1.14;font-weight:900;letter-spacing:-.03em}
+  .cover h1 .hl{color:var(--orange)}
+  .cover .sub{font-size:28px;color:#B9B3A7;margin-top:26px;line-height:1.5;max-width:900px}
+  .cover .sub b{color:#fff}
+  .coverShots{display:flex;gap:30px;margin-top:34px;align-items:flex-start}
+  .coverShots .shot{width:350px;flex:none;border-radius:30px;overflow:hidden;border:1px solid var(--line);position:relative;background:#171B21;padding-bottom:14px}
+  .coverShots .shot img{display:block;width:100%;height:auto}
+  .coverShots .shot .cap{display:block;width:max-content;margin:14px 0 12px 16px;font-size:21px;font-weight:700;padding:6px 16px;border-radius:99px}
+  .cap.bad{background:rgba(40,14,10,.78);color:#FFB1A6;border:1px solid rgba(255,107,90,.5)}
+  .cap.good{background:rgba(8,34,24,.78);color:#A6F0D0;border:1px solid rgba(61,220,151,.5)}
+  .coverFoot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:26px}
+  .coverFoot .l{font-size:25px;color:#DAD5CB;font-weight:700}
+  .coverFoot .l span{color:var(--muted);font-weight:400;font-size:21px;margin-left:8px}
+  .coverFoot .r{font-size:21px;color:var(--orange);font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em}
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section class="board cover" id="b-cover">
+  <div class="top">
+    <div class="brandline"><i>设</i>设计总师 · Design Director</div>
+    <div class="tag">同一个需求 · 3 组对比</div>
+  </div>
+  <h1>同一个 AI，<br>为什么做出来的界面<br><span class="hl">像 2010 年的？</span></h1>
+  <p class="sub">我给 AI 装上 12 套设计规范，同一个记账 App 变成了这样。<b>前后对比，自己看。</b></p>
+  <div class="coverShots">
+    <div class="shot">
+      <span class="cap bad">A · 裸 AI</span>
+      <img src="assets/shot-home-bad.png" alt="">
+    </div>
+    <div class="shot">
+      <span class="cap good">B · 设计总师</span>
+      <img src="assets/shot-home-good.png" alt="">
+    </div>
+  </div>
+  <div class="coverFoot">
+    <div class="l">说「设计总师」三个字就能用<span>12 套设计体系 · 20 条审美基线</span></div>
+    <div class="r">gatsbyzz.site/design</div>
+  </div>
+</section>
+
+<!-- ============ BOARD 02 · HOME ============ -->
+<section class="board" id="b-home">
+  <div class="bhead">
+    <div>
+      <div class="kicker">对比 01 / 03 · 首页</div>
+      <div class="ttl">同一个需求：「做一个记账 App 首页」</div>
+    </div>
+    <div class="badge">裸 AI <b>vs</b> 设计总师</div>
+  </div>
+  <div class="cols">
+    <div class="col">
+      <div class="colTag bad"><i></i>A · 直接让 AI 画 <small>通用 AI 味</small></div>
+      <div class="phone badTheme" id="shot-home-bad">
+        <div class="sbar"><span>9:41</span><span class="dots"><i></i><i></i><i></i></span></div>
+        <div class="badBody">
+          <div class="badWelcome">
+            <h1>💰 欢迎回来！</h1>
+            <p>今天也要好好记账哦 ✨</p>
+          </div>
+          <div class="glass">
+            <div class="lbl">本月支出</div>
+            <div class="num">¥3,268.40</div>
+            <div class="statRow">
+              <div class="statBox s1"><b>🍔 42%</b><span>餐饮</span></div>
+              <div class="statBox s2"><b>🚗 31%</b><span>交通</span></div>
+              <div class="statBox s3"><b>☕ 27%</b><span>其他</span></div>
+            </div>
+          </div>
+          <div class="badH">快捷操作 <span>一键直达</span></div>
+          <div class="badActs">
+            <div class="badBtn bb1"><span>✏️</span>记一笔</div>
+            <div class="badBtn bb2"><span>📋</span>账单</div>
+            <div class="badBtn bb3"><span>📊</span>统计</div>
+          </div>
+          <div class="badH">最近记录 <span>查看全部</span></div>
+          <div class="badRow"><div class="ic">🍔</div><div class="tx"><b>午餐</b><span>餐饮 · 今天 12:30</span></div><div class="amt">-38.00</div></div>
+          <div class="badRow"><div class="ic">🚗</div><div class="tx"><b>地铁</b><span>交通 · 今天 08:15</span></div><div class="amt">-6.00</div></div>
+          <div class="badRow"><div class="ic">☕</div><div class="tx"><b>咖啡</b><span>餐饮 · 昨天 15:02</span></div><div class="amt">-32.00</div></div>
+          <div class="badNav">
+            <div class="on"><span>🏠</span>首页</div>
+            <div><span>📋</span>账单</div>
+            <div><span>📊</span>统计</div>
+            <div><span>💰</span>预算</div>
+            <div><span>👤</span>我的</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="colTag good"><i></i>B · 挂上「设计总师」 <small>纸底 + 单强调色</small></div>
+      <div class="phone goodTheme" id="shot-home-good">
+        <div class="sbar"><span>9:41</span><span class="dots"><i></i><i></i><i></i></span></div>
+        <div class="goodBody">
+          <div class="gGreet">
+            <div class="date">12月29日 · 周二</div>
+            <h1 class="serif">早上好，知夏</h1>
+          </div>
+          <div class="gCard">
+            <div class="lbl">本月支出</div>
+            <div class="num serif">¥3,268.40</div>
+            <div class="sub">比上月少花 ¥420 · 预算已用 54%</div>
+            <div class="gBar"><i></i></div>
+          </div>
+          <div class="gListHead"><b>最近记录</b><span>全部 ›</span></div>
+          <div class="gRow"><div class="gIc">食</div><div class="gTx"><b>和同事的午饭</b><span>饮食 · 今天 12:30</span></div><div class="gAmt">−¥38.00</div></div>
+          <div class="gRow"><div class="gIc">行</div><div class="gTx"><b>地铁 2 号线</b><span>交通 · 今天 08:15</span></div><div class="gAmt">−¥6.00</div></div>
+                    <div class="gBottom">
+            <div class="gPrimary"><i>+</i>记一笔</div>
+            <div class="gNav"><b>首页</b><span>账单</span><span>统计</span><span>我的</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="diffs">
+    <div class="diff"><b>01</b><p><em>强调色占比：</em><span class="x">满屏紫蓝渐变 + 3 个高饱和按钮（≈42%）</span> → <span class="v">纸底 + 一个陶土色，只给进度条和唯一主按钮（≈6%）</span></p></div>
+    <div class="diff"><b>02</b><p><em>主操作：</em><span class="x">三个并列实心按钮，不知道点哪个</span> → <span class="v">一屏只有一个「记一笔」，88px 触控区</span></p></div>
+    <div class="diff"><b>03</b><p><em>阴影与圆角：</em><span class="x">9 处投影 + 玻璃卡片堆叠</span> → <span class="v">0 投影，底色分层 + 1px 描边，圆角统一 28</span></p></div>
+    <div class="diff"><b>04</b><p><em>信息层级：</em><span class="x">所有字都 800 粗体，图标全是 emoji</span> → <span class="v">衬线大标题 44px / 金额 62px / 辅助 22px 灰，三级分明</span></p></div>
+  </div>
+</section>
+
+<!-- ============ BOARD 03 · FORM ============ -->
+<section class="board" id="b-form">
+  <div class="bhead">
+    <div>
+      <div class="kicker">对比 02 / 03 · 表单</div>
+      <div class="ttl">同一个需求：「做一个记一笔的表单」</div>
+    </div>
+    <div class="badge">裸 AI <b>vs</b> 设计总师</div>
+  </div>
+  <div class="cols">
+    <div class="col">
+      <div class="colTag bad"><i></i>A · 直接让 AI 画 <small>带框 + 红字报错</small></div>
+      <div class="phone badTheme" id="shot-form-bad">
+        <div class="sbar"><span>9:41</span><span class="dots"><i></i><i></i><i></i></span></div>
+        <div class="badBody" style="padding-top:22px">
+          <div class="badWelcome" style="padding-bottom:20px"><h1>✏️ 记一笔</h1></div>
+          <div class="badFormCard">
+            <div class="badField"><label>金额</label><div class="inp">请输入金额</div><div class="err">请输入金额</div></div>
+            <div class="badField"><label>分类</label><div class="inp">请选择分类</div><div class="err">请选择分类</div></div>
+            <div class="badField"><label>备注</label><div class="inp filled">和同事的午饭</div></div>
+            <div class="badField"><label>日期</label><div class="inp filled">2026-12-29</div></div>
+            <div class="badField" style="margin-bottom:0"><label>支付方式</label><div class="inp">请选择支付方式</div></div>
+            <div class="badFormBtns"><div class="ok">提交</div><div class="reset">重置</div></div>
+          </div>
+          <div class="badTip">刚打开表单，红字就已经先跳出来了</div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="colTag good"><i></i>B · 挂上「设计总师」 <small>主视觉 + 唯一 CTA</small></div>
+      <div class="phone goodTheme" id="shot-form-good">
+        <div class="sbar"><span>9:41</span><span class="dots"><i></i><i></i><i></i></span></div>
+        <div class="goodBody">
+          <div class="gTop"><span class="back">‹</span><span class="t">记一笔</span><span class="cancel">取消</span></div>
+          <div class="gAmount">
+            <div class="lbl">金额</div>
+            <div class="num serif"><small>¥</small>128.00</div>
+          </div>
+          <div class="gSeg"><div class="on">支出</div><div>收入</div></div>
+          <div class="gLabel">分类<span>已选：饮食</span></div>
+          <div class="gChips">
+            <div class="gChip on">饮食</div><div class="gChip">交通</div><div class="gChip">购物</div>
+            <div class="gChip">居住</div><div class="gChip">娱乐</div><div class="gChip">医疗</div>
+          </div>
+          <div class="gNote"><span class="v"><small style="color:#8A8276;font-size:21px;margin-right:10px">备注</small>和同事的午饭</span><span class="c">6 / 30</span></div>
+          <div class="gDate"><span><small>日期</small>今天 · 12月29日 周二</span><b>›</b></div>
+          <div class="gSaveWrap">
+            <div class="gSave">保存这一笔</div>
+            <div class="gSafe">只有金额必填 · 保存后随时可改</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="diffs">
+    <div class="diff"><b>01</b><p><em>校验时机：</em><span class="x">还没填就先红字报错，一改字又跳提示</span> → <span class="v">失焦 / 提交才校验，错误挂在字段下方，说清怎么改</span></p></div>
+    <div class="diff"><b>02</b><p><em>表单结构：</em><span class="x">5 个带框输入框平铺，重要不重要长得一样</span> → <span class="v">金额做主视觉 84px，分类用 chip，备注用下划线，只留必要项</span></p></div>
+    <div class="diff"><b>03</b><p><em>按钮：</em><span class="x">「提交」「重置」两个等权实心按钮</span> → <span class="v">只有一个「保存这一笔」，取消收进右上角</span></p></div>
+    <div class="diff"><b>04</b><p><em>触控与文案：</em><span class="x">输入框 56px，「提交」是系统口吻</span> → <span class="v">控件 ≥68px、主按钮 88px，按钮写成动词「保存这一笔」</span></p></div>
+  </div>
+</section>
+
+<!-- ============ BOARD 04 · EMPTY ============ -->
+<section class="board" id="b-empty">
+  <div class="bhead">
+    <div>
+      <div class="kicker">对比 03 / 03 · 空状态</div>
+      <div class="ttl">同一个需求：「这个月没记账时显示什么」</div>
+    </div>
+    <div class="badge">裸 AI <b>vs</b> 设计总师</div>
+  </div>
+  <div class="cols">
+    <div class="col">
+      <div class="colTag bad"><i></i>A · 直接让 AI 画 <small>转圈 + 暂无数据</small></div>
+      <div class="phone badEmptyTheme" id="shot-empty-bad">
+        <div class="sbar"><span>9:41</span><span class="dots"><i></i><i></i><i></i></span></div>
+        <div style="height:878px;position:relative">
+          <div class="badEmptyHead">📊 统计</div>
+          <div class="badEmptySub">查看你的消费趋势</div>
+          <div class="badEmptyCard">
+            <div class="spinner"></div>
+            <h2>暂无数据</h2>
+            <p>快去添加一条记录吧~</p>
+            <div class="back">返回</div>
+          </div>
+          <div style="margin:26px 26px 0;background:#fff;border-radius:22px;padding:20px;display:flex;gap:12px;box-shadow:0 14px 30px rgba(30,50,120,.10)">
+            <div style="flex:1;height:96px;border-radius:14px;background:linear-gradient(180deg,#FFB347,#FF7A00)"></div>
+            <div style="flex:1;height:96px;border-radius:14px;background:linear-gradient(180deg,#4AA3FF,#2F6BFF)"></div>
+            <div style="flex:1;height:96px;border-radius:14px;background:linear-gradient(180deg,#5BE584,#22C55E)"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="colTag good"><i></i>B · 挂上「设计总师」 <small>人话 + 预期 + 出口</small></div>
+      <div class="phone goodTheme" id="shot-empty-good">
+        <div class="sbar"><span>9:41</span><span class="dots"><i></i><i></i><i></i></span></div>
+        <div class="goodBody">
+          <div class="gTop"><span class="back">‹</span><span class="t">12月账单</span><span class="cancel">···</span></div>
+          <div class="gEmpty" style="padding-top:64px">
+            <svg width="180" height="190" viewBox="0 0 180 190" fill="none" aria-hidden="true">
+              <path d="M40 18h100v152l-14-10-14 10-14-10-14 10-14-10-14 10-2-1V18z" stroke="#C9BEA8" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M62 56h56M62 82h56M62 108h34" stroke="#D9CFBC" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="130" cy="140" r="30" fill="#F6F3EC" stroke="#D9643A" stroke-width="5"/>
+              <path d="M130 128v24M118 140h24" stroke="#D9643A" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+            <h2 class="serif">12月还没有记账</h2>
+            <p>从第一笔开始，30 秒就能记完。连续记满 7 天，这里会出现你的消费趋势。</p>
+            <div class="act">
+              <div class="p1">记第一笔</div>
+              <div class="p2">或者，导入微信 / 支付宝账单</div>
+            </div>
+            <div class="gHint"><b>不知道从哪开始？</b><span>比如：午餐 28 元 · 饮食 · 今天中午</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="diffs">
+    <div class="diff"><b>01</b><p><em>空状态内容：</em><span class="x">转圈动画 + 「暂无数据」+ 「快去添加一条记录吧~」</span> → <span class="v">一句人话 + 一句预期收益 + 两个出口</span></p></div>
+    <div class="diff"><b>02</b><p><em>下一步：</em><span class="x">只有一个「返回」，点回去还是空的</span> → <span class="v">主出口「记第一笔」+ 次出口「导入账单」+ 示例提示</span></p></div>
+    <div class="diff"><b>03</b><p><em>语气：</em><span class="x">系统视角「暂无数据」「统计」</span> → <span class="v">用户视角「12月还没有记账」，说的是他的事</span></p></div>
+    <div class="diff"><b>04</b><p><em>视觉：</em><span class="x">白卡 + 彩色渐变块 + 重投影，和内容无关</span> → <span class="v">线稿收据插图 + 衬线标题 42px + 正文 24px，纸底色</span></p></div>
+  </div>
+</section>
+
+</body>
+</html>
