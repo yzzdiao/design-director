@@ -1,5 +1,7 @@
 # 15 · Apple-First 四层设计操作系统（2027-01-01 新增）
 
+> **✨ 本册亮点：默认毛玻璃。** Liquid Glass 是 2025 年以来 APP/Web 的流行材质，本 Skill 把它设为默认——不问、不等用户提醒，做出来就该有透光的浮动玻璃控件层。克制实色是例外，需要用户明示。
+
 > 来源：四路深读蒸馏。第 1 层 Apple HIG / Liquid Glass / WWDC / Design Awards；第 2 层 Mobbin / Refero / Page Flows / Nicelydone / SaaSFrame / Pttrns；第 3 层 Recent（原 Godly）/ SiteInspire / Land-book / Lapa Ninja / Awwwards / Minimal Gallery / One Page Love；第 4 层 Laws of UX / NN/g / Baymard / GoodUI / Growth.design / Built for Mars / Checklist Design / Shape of AI。
 > 与既有分册的关系：本册是**总纲路由**，不替代 `01`（屏型）、`08`（Web 四层）、`09`（HIG）——它回答「这一页该由哪一层说了算」，细节仍回对应分册查。
 
@@ -23,7 +25,7 @@ APP 结构永远以 HIG + Mobbin 为准，网站审美只借气质；Web 后台�
 哲学八原则：Purpose / Agency / Responsibility / Familiarity / Flexibility / Simplicity / Craft / Delight；评审逐条问。简单 ≠ 极简，有时加上下文更简单；愉悦是前七条做对的总和，不是撒花。
 
 **Liquid Glass（毛玻璃）铁律**：只用于功能层（tab bar / toolbar / sidebar / 浮动控件 / 搜索框 / 底部 Sheet），内容层（卡片 / 列表 / 表格 / 图标）绝不用玻璃；玻璃不叠玻璃；浮层越少越高级；透明度不可假设固定（用户可调 Clear/Tinted、无障碍会改材质）。
-要做出**看得见的流行感**，三件事缺一不可：① 背景有色——彩色渐变光晕或图片内容衬底，白底上玻璃等于没做，不要在纯白页硬凑；② `backdrop-filter: blur(18px) saturate(1.7)` + 半透明白底；③ 白色高光边（`border: 1px solid rgba(255,255,255,.75)` + `inset 0 1px 0 rgba(255,255,255,.9)`）。Web 只借一处吸顶导航毛玻璃，绝不全站玻璃卡（伤可读、吃性能、低端安卓掉帧）。
+**默认启用**：用户没说不要，毛玻璃就必须上且做足；交付时玻璃看不见 = 没做完。要做出**看得见的流行感**，三件事缺一不可：① 背景有色——彩色渐变光晕或图片内容衬底，白底上玻璃等于没做，不要在纯白页硬凑；② `backdrop-filter: blur(18px) saturate(1.7)` + 半透明白底；③ 白色高光边（`border: 1px solid rgba(255,255,255,.75)` + `inset 0 1px 0 rgba(255,255,255,.9)`）。Web 只借一处吸顶导航毛玻璃，绝不全站玻璃卡（伤可读、吃性能、低端安卓掉帧）。
 
 字体（iOS 官方）：Large Title 34 / Title1 28 / Title2 22 / Headline 17 Semibold / Body 17 / Footnote 13 / Caption 11 下限；语义 style 不写死字号；中文苹方字面更大，标题降一档、行高 +0.1、英文负字距不套中文。Web 正文 15–16、行高 1.5–1.7，借 34/28/22 比例但整体下移；后台 13–14。
 
