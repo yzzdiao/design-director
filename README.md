@@ -1,6 +1,6 @@
 # 设计总师 · Design Director
 
-把 12 套设计体系（Mobbin、UI Garage、Dribbble、Behance ×2、Material Design 3、NN/g、Web 四层参考、Apple HIG、Fluent 2、Ant Design Mobile、Vant、Tailwind 令牌）装进 AI 的一个 Skill。
+把 12 套设计体系（Mobbin、UI Garage、Dribbble、Behance ×2、Material Design 3、NN/g、Web 四层参考、Apple HIG、Fluent 2、Ant Design Mobile、Vant、Tailwind 令牌）装进 AI 的一个 Skill。2027-01-01 新增第 15 册「Apple-First 四层操作系统」：先定性这页是卖东西还是干活，再决定由哪一层说了算，附 Liquid Glass 毛玻璃的流行打法与官网/控制台两张脸。
 
 装完以后，对它说一句 **「设计总师，做一个 XX 页面」**，它会按「屏型 → 状态 → 平台规范 → AI 规则 → 验收闸门」走完一条完整流程，而不是给你一屏紫色渐变 + emoji + 三个等宽实心按钮。
 
@@ -83,6 +83,7 @@ git clone https://github.com/yzzdiao/design-director.git
 | `references/10-fluent2-windows.md` | Windows 双层令牌、三色板、材质、组件、AI Wait UX / Handoffs、12 条宪章 |
 | `references/11-antd-mobile.md` · `12-vant.md` · `13-tailwind-tokens.md` | 三套移动端工程落地参考：默认 token、组件默认值、主题定制、preflight 冲突 |
 | `references/14-platform-playbooks.md` | 落地手册：原型规格、原型 → 真应用（Android 壳 / Tauri 2）、桌面便签硬约束、无侵入自检、Logo 生成式做法 |
+| `references/15-apple-first-four-layer.md` | Apple-First 四层操作系统：HIG 规则 / 真实产品顺序 / 网站审美上限 / UX 否决权、Liquid Glass 毛玻璃打法、应用路由表、同一产品三张脸（APP/官网/控制台） |
 
 ### 它被怎么用（工作流）
 

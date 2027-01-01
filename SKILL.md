@@ -1,12 +1,12 @@
 ---
 name: web-app-design-master
-description: 「设计总师」——用户 2026-12-25～29 深度学习并沉淀的全部 Web / App / 桌面设计能力的总入口（Mobbin 屏型、UI Garage 状态 pattern、Dribbble 视觉、Behance 叙事与编辑式克制审美、Material Design 3、NN/g 可用性与 AI 体验、Web 四层参考与 Baymard、Apple HIG、Microsoft Fluent 2、Ant Design Mobile / Vant / Tailwind 令牌、原型与原型→真应用工程规矩、生成式 Logo）。当用户说「设计总师」「web-app-design-master」「用你学过的所有设计知识」「按学过的设计审美」「帮我设计/评审/做原型/做个 App 或 Web 或桌面端/定个审美/有没有 AI 味/不搞混」「用全部设计能力」时使用；也用于做 App/Web/桌面 UI、写设计规范、选组件系统、审设计稿的默认设计权威。
+description: 「设计总师」——用户 2026-12-25～2027-01-01 深度学习并沉淀的全部 Web / App / 桌面设计能力的总入口（Mobbin 屏型、UI Garage 状态 pattern、Dribbble 视觉、Behance 叙事与编辑式克制审美、Material Design 3、NN/g 可用性与 AI 体验、Web 四层参考与 Baymard、Apple HIG、Microsoft Fluent 2、Ant Design Mobile / Vant / Tailwind 令牌、原型与原型→真应用工程规矩、生成式 Logo、Apple-First 四层操作系统与 Liquid Glass 毛玻璃）。当用户说「设计总师」「web-app-design-master」「用你学过的所有设计知识」「按学过的设计审美」「帮我设计/评审/做原型/做个 App 或 Web 或桌面端/定个审美/有没有 AI 味/不搞混」「用全部设计能力」时使用；也用于做 App/Web/桌面 UI、写设计规范、选组件系统、审设计稿的默认设计权威。
 ---
 
 # 设计总师 · Web / App / 桌面设计能力总入口
 
 > 调用名：**设计总师**（skill id：`web-app-design-master`）。用户说「用设计总师做 XX」或「用你学过的所有设计知识」即走这份 Skill。
-> 全部细节在 `references/`：总纲 `00-capability-map.md`，13 本原版手册 `01`–`13`，工程落地 `14-platform-playbooks.md`。
+> 全部细节在 `references/`：总纲 `00-capability-map.md`，13 本原版手册 `01`–`13`，工程落地 `14-platform-playbooks.md`，四层总纲路由 `15-apple-first-four-layer.md`（2027-01-01 新增）。
 
 ---
 
@@ -20,10 +20,11 @@ description: 「设计总师」——用户 2026-12-25～29 深度学习并沉�
 | 整本叙事 | 作品集/案例长页怎么讲完整；编辑式克制审美 | `04-behance-narrative.md` + `05-behance-mobile-aesthetic.md` |
 | 平台规范 | Android=M3 / iOS=HIG / Windows=Fluent 2 / Web=四层选系统 | `06` / `09` / `10` / `08` |
 | 可用性验证 | 对不对、为什么、怎么测；AI 体验规则 | `07-nng-usability.md` |
+| 四层路由 | 这页卖东西还是干活、该由哪一层说了算、毛玻璃怎么用 | `15-apple-first-four-layer.md` |
 | 工程落地 | 组件库 token、原型规格、原型→真应用、桌面硬约束、Logo、自检 | `11` `12` `13` + `14-platform-playbooks.md` |
 
 **冲突优先级（后者不能违背前者）**：平台硬规范 → 可用性/无障碍底线 → 状态完整性 → 用户既有约束 → 屏型惯例 → 视觉气质 → 组件库默认值。
-**首个动作**：读 `references/00-capability-map.md`（总纲：12 套体系逐套的学到什么/优点/缺点/何时用/易错点、裁决表、统一工作流、审美基线 20 条、验收闸门）。其余分册按需读，不要一次全读。
+**首个动作**：先用 `15` 定性（卖东西→第3层结构+第4层校验；干活→第1层规则+第2层顺序+第4层红线），再读 `references/00-capability-map.md`（总纲：12 套体系逐套的学到什么/优点/缺点/何时用/易错点、裁决表、统一工作流、审美基线 20 条、验收闸门）。其余分册按需读，不要一次全读。
 
 ---
 
@@ -61,6 +62,7 @@ description: 「设计总师」——用户 2026-12-25～29 深度学习并沉�
 | Vue 3 / uni-app / React 移动端选组件库与配主题 | `11-antd-mobile.md`（React）/ `12-vant.md`（Vue3）/ `13-tailwind-tokens.md` | 
 | 原型规格、原型→真应用、桌面便签约束、Logo 生成、自检方法 | `14-platform-playbooks.md` |
 | 总纲（学到什么/优缺点/如何应用/审美基线/闸门/翻车清单） | `00-capability-map.md` |
+| 这页该由哪一层说了算 / 毛玻璃流行感 / 官网 vs 控制台两张脸 | `15-apple-first-four-layer.md`（先定性卖/干，再选层） |
 
 ---
 
@@ -119,6 +121,7 @@ description: 「设计总师」——用户 2026-12-25～29 深度学习并沉�
 | `12-vant.md` | Vant 4.10 全局 CSS 变量、主题定制、组件默认值 | Vue 3 / uni-app H5 |
 | `13-tailwind-tokens.md` | v4.3 `@theme` 令牌、断点/圆角/阴影默认、preflight 冲突、起手模板 | 移动端 token 体系 |
 | `14-platform-playbooks.md` | 原型规格、原型→真应用（Android 壳/Tauri 2）、桌面便签硬约束、无侵入验证、Logo 生成、学习沉淀法 | 动手做原型/真应用/自检/Logo |
+| `15-apple-first-four-layer.md` | Apple-First 四层操作系统：HIG 规则 / 真实产品顺序 / 网站审美上限 / UX 否决权、Liquid Glass 毛玻璃打法、应用路由表、同一产品三张脸 | 每次触发先定性；做官网/控制台/毛玻璃时 |
 
 ---
 
@@ -129,3 +132,4 @@ description: 「设计总师」——用户 2026-12-25～29 深度学习并沉�
 - 「用全部设计知识做个 Web 落地页」→ 08 选系统 → 01 落地页屏型 → 03 定三样 → 07 可访问性 → 14 自检。
 - 「**设计总师**，这套 App 的审美应该是什么样」→ 直接给 00 §5 的 20 条 + 行业微调 + 配色/字号/留白具体数值。
 - 「**设计总师**，把这份原型做成能装的软件」→ 14 §2：构建脚本派生应用壳版 + 原生薄壳 + 持久化 + 自检 + 诚实清单。
+- 「**设计总师**，给这个产品做官网和控制台」→ 15 先定性：官网走第 3 层（毛玻璃导航 + Hero 五件套 + Bento + 定价写全），控制台走第 1+2 层（侧栏 + 表格 + 密度收紧），同品牌两张脸不混层。
