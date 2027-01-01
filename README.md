@@ -15,11 +15,11 @@
 
 需求完全一样：**做一个应用分身 APP 首页**。左边是裸 AI 的典型产出，右边是挂上「设计总师」之后。功能一模一样，脸完全不同。
 
-![APP 首页对比](docs/glass/01-app-glass-vs-ugly.jpg)
+![APP 首页对比](docs/glass/01-app-glass-vs-ugly.svg)
 
 **做这个产品的官网**，同样如此。官网负责卖，控制台负责干活；毛玻璃只上控件层，不全站玻璃卡。
 
-![官网对比](docs/glass/02-web-glass-vs-ugly.jpg)
+![官网对比](docs/glass/02-web-glass-vs-ugly.svg)
 
 把差异拎出来说，是这些能指得出来的东西：
 
