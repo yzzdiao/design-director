@@ -6,6 +6,8 @@
 > 这个 Skill 把毛玻璃做成**默认材质**：彩色光晕衬底 + 浮动玻璃顶栏/搜索/底栏 + 高光边透光，
 > 控件层拉满、内容层实色——不是全站玻璃卡的假高级，是苹果原版的层级打法。
 > **装上它，你的 AI 做出来的界面自带 2026 流行感，不用你每次提醒。**
+>
+> 还自带 **AI 味检测器**：不用大模型、不用 API Key，纯代码扫出紫粉渐变、emoji 图标、占位废话、缺毛玻璃——上线前揪住 AI 味，error 不清零不许交付。
 
 把 11 套设计体系（Mobbin、Dribbble、Behance ×2、Material Design 3、NN/g、Web 四层参考、Apple HIG、Fluent 2、Ant Design Mobile、Vant、Tailwind 令牌）+ 一套 Apple-First 四层操作系统，装进 AI 的一个 Skill。
 
@@ -94,6 +96,7 @@ git clone https://github.com/yzzdiao/design-director.git
 | 文件 | 内容 |
 | --- | --- |
 | `SKILL.md` | 总入口：默认毛玻璃、五层设计权力表、13 条铁律、问题 → 手册路由、9 步工作流、验收闸门、审美基线、调用示例 |
+| `references/16-slop-detector-and-commands.md` | **AI 味检测器 + 指令词**：13 条代码规则（`tools/slop-check.py`，退出码可挂 CI）、打分/精简/排版/配色/动效/大胆/收敛/毛玻璃/精修九个指令词 |
 | `references/15-apple-first-four-layer.md` | **Apple-First 四层操作系统**：HIG 规则 / 真实产品顺序 / 网站审美上限 / UX 否决权、Liquid Glass 毛玻璃打法、应用路由表、同一产品三张脸 |
 | `references/00-capability-map.md` | 总纲：11 套体系逐套「学到什么 / 优点 / 缺点 / 何时用 / 易错点」、冲突裁决优先级、20 条审美基线、六组交付闸门、翻车清单 |
 | `references/01-mobbin-app-patterns.md` | 14 类 App 屏型（A–O）、八条总纲、标杆产品、14 条自检 |

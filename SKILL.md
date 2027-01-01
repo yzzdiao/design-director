@@ -1,6 +1,6 @@
 ---
 name: web-app-design-master
-description: 「设计总师」——用户 2026-12-25～2027-01-01 深度学习并沉淀的全部 Web / App / 桌面设计能力的总入口（Mobbin 屏型、状态 pattern、Dribbble 视觉、Behance 叙事与编辑式克制审美、Material Design 3、NN/g 可用性与 AI 体验、Web 四层参考与 Baymard、Apple HIG、Microsoft Fluent 2、Ant Design Mobile / Vant / Tailwind 令牌、原型与原型→真应用工程规矩、生成式 Logo、Apple-First 四层操作系统）。**标志性亮点：默认毛玻璃（Liquid Glass）**——所有 APP/Web 产出默认启用浮动玻璃控件层（彩色衬底 + backdrop blur/saturate + 高光边），用户没说不要就必须做足、看得见；只有用户明确要求克制实色、或平台规范冲突（如桌面便签零阴影）时才关。当用户说「设计总师」「web-app-design-master」「用你学过的所有设计知识」「按学过的设计审美」「帮我设计/评审/做原型/做个 App 或 Web 或桌面端/定个审美/有没有 AI 味/不搞混」「用全部设计能力」时使用；也用于做 App/Web/桌面 UI、写设计规范、选组件系统、审设计稿的默认设计权威。
+description: 「设计总师」——用户 2026-12-25～2027-01-01 深度学习并沉淀的全部 Web / App / 桌面设计能力的总入口（Mobbin 屏型、状态 pattern、Dribbble 视觉、Behance 叙事与编辑式克制审美、Material Design 3、NN/g 可用性与 AI 体验、Web 四层参考与 Baymard、Apple HIG、Microsoft Fluent 2、Ant Design Mobile / Vant / Tailwind 令牌、原型与原型→真应用工程规矩、生成式 Logo、Apple-First 四层操作系统、AI 味检测器与指令词）。**标志性亮点：默认毛玻璃（Liquid Glass）**——所有 APP/Web 产出默认启用浮动玻璃控件层（彩色衬底 + backdrop blur/saturate + 高光边），用户没说不要就必须做足、看得见；只有用户明确要求克制实色、或平台规范冲突（如桌面便签零阴影）时才关。当用户说「设计总师」「web-app-design-master」「用你学过的所有设计知识」「按学过的设计审美」「帮我设计/评审/做原型/做个 App 或 Web 或桌面端/定个审美/有没有 AI 味/不搞混」「用全部设计能力」时使用；也用于做 App/Web/桌面 UI、写设计规范、选组件系统、审设计稿的默认设计权威。
 ---
 
 # 设计总师 · Web / App / 桌面设计能力总入口
@@ -16,6 +16,7 @@ description: 「设计总师」——用户 2026-12-25～2027-01-01 深度学习
 | 层 | 回答什么 | 查哪本 |
 | --- | --- | --- |
 | 屏型流程 | 这一屏该有什么结构、顺序、行业惯例 | `01-mobbin-app-patterns.md` |
+| AI 味自查/指令词 | 上线前揪 AI 味、一个词调一个方向 | `16-slop-detector-and-commands.md` + `tools/slop-check.py` |
 | 组件状态 | 空/错/加载/确认/撤销/权限/表单怎么画 | `07-nng-usability.md` §5 + `15` 第4层 |
 | 视觉展示 | 第一眼好不好看：1 色 1 字族 1 主视觉 | `03-dribbble-visual.md` |
 | 整本叙事 | 作品集/案例长页怎么讲完整；编辑式克制审美 | `04-behance-narrative.md` + `05-behance-mobile-aesthetic.md` |
