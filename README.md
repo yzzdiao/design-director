@@ -4,7 +4,7 @@
 > 2025 年苹果把导航和控件做成浮在内容上的玻璃层，接下来几年所有 APP/Web 都会抄它。这个 Skill 把毛玻璃做成**默认材质**：彩色光晕衬底 + 浮动玻璃顶栏/搜索/底栏 + 高光边透光，控件层拉满、内容层实色——不是全站玻璃卡的假高级，是苹果原版的层级打法。装上它，你的 AI 做出来的界面自带 2026 流行感。
 
 
-把 12 套设计体系（Mobbin、UI Garage、Dribbble、Behance ×2、Material Design 3、NN/g、Web 四层参考、Apple HIG、Fluent 2、Ant Design Mobile、Vant、Tailwind 令牌）装进 AI 的一个 Skill。2027-01-01 新增第 15 册「Apple-First 四层操作系统」：先定性这页是卖东西还是干活，再决定由哪一层说了算，附 Liquid Glass 毛玻璃的流行打法与官网/控制台两张脸。
+把 11 套设计体系（Mobbin、Dribbble、Behance ×2、Material Design 3、NN/g、Web 四层参考、Apple HIG、Fluent 2、Ant Design Mobile、Vant、Tailwind 令牌）装进 AI 的一个 Skill。2027-01-01 新增第 15 册「Apple-First 四层操作系统」：先定性这页是卖东西还是干活，再决定由哪一层说了算，附 Liquid Glass 毛玻璃的流行打法与官网/控制台两张脸。
 
 装完以后，对它说一句 **「设计总师，做一个 XX 页面」**，它会按「定性卖/干 → 屏型 → 状态 → 毛玻璃控件层 → 平台规范 → AI 规则 → 验收闸门」走完一条完整流程，而不是给你一屏紫色渐变 + emoji + 三个等宽实心按钮。
 
@@ -74,9 +74,8 @@ git clone https://github.com/yzzdiao/design-director.git
 | 文件 | 内容 |
 | --- | --- |
 | `SKILL.md` | 总入口：五层设计权力表、12 条铁律、问题 → 手册路由、9 步工作流、验收闸门、审美基线、调用示例 |
-| `references/00-capability-map.md` | 总纲：12 套体系逐套「学到什么 / 优点 / 缺点 / 何时用 / 易错点」、冲突裁决优先级、20 条审美基线、六组交付闸门、翻车清单 |
+| `references/00-capability-map.md` | 总纲：11 套体系逐套「学到什么 / 优点 / 缺点 / 何时用 / 易错点」、冲突裁决优先级、20 条审美基线、六组交付闸门、翻车清单 |
 | `references/01-mobbin-app-patterns.md` | 14 类 App 屏型（A–O）、八条总纲、标杆产品、14 条自检 |
-| `references/02-ui-garage-patterns.md` | 20 张 UI pattern 完成度卡（空态、错误态、确认、撤销、OTP、权限、付费…）、三端差异、20 条自检 |
 | `references/03-dribbble-visual.md` | Shot 解剖、视觉硬规则、风格词典、Dribbble 化陷阱、12 条自检 |
 | `references/04-behance-narrative.md` | 案例长页 10 段叙事、6 种设备摆法、标题标签规则、12 条自检 |
 | `references/05-behance-mobile-aesthetic.md` | 手机 App 审美「编辑式克制」12 条宪章、行业微调 |

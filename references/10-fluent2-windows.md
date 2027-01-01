@@ -221,7 +221,7 @@
 | iPhone 原生体验、Liquid Glass、系统组件 | Apple HIG 手册 |
 | Android / 跨端纯视觉系统 | M3 手册 |
 | 可用性测试、启发式评估 | NN/g 手册 |
-| 模式细节（空态/校验/付费墙） | UI Garage |
+| 模式细节（空态/校验/付费墙） | 07 NN/g + 15 第4层 |
 | 让单张封面/主视觉更抓人 | Dribbble |
 | 整个项目包装成案例 | Behance |
 

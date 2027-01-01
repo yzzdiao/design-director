@@ -2,7 +2,6 @@
 
 > 更新：2026-12-29｜定位：**Web 端（官网 / 落地页 / Web App / 后台 / 电商）**的第四本参考手册，与下列已有手册平行、互不替代：
 > - `app-design-reference.md`（Mobbin · App 屏型与流程 A–O）
-> - `ui-pattern-garage-reference.md`（UI Garage · 组件/状态模式卡 A1–E5）
 > - `dribbble-visual-reference.md`（Dribbble · 视觉方向：1 色 1 字族 1 主视觉）
 > - `behance-case-study-reference.md`（Behance · 项目叙事与作品集）
 > - `material3.md` / `nng.md`（另一会话：M3 设计系统与 NN/g 可用性权威，不在此重复）
@@ -59,7 +58,7 @@
 | 强 | 逐步 UX 标注；iOS/Android/Web/Email 全覆盖；$99/年；可按需求加录 | 153,400+ 流程、600k+ 屏；可搜索+流程树+版本历史；MCP/API 可给 AI 用；有免费层 |
 | 弱 | 无永久免费层（3 天 $2.95）；动态订阅；没有 MCP（第三方评测） | 更贵/需订阅才能用全量；Android/Email 覆盖弱于 Page Flows（Mobbin 官方 blog 口径） |
 
-**怎么用**：定新流程时，先看同类型 3 条录屏 → 写自己的「流程节点表」（每节点：屏 + 主操作 + 失败分支 + 空态）→ 用 UI Garage 手册给每个 pattern 过完成度。
+**怎么用**：定新流程时，先看同类型 3 条录屏 → 写自己的「流程节点表」（每节点：屏 + 主操作 + 失败分支 + 空态）→ 用 15 第4层证据规则给每个 pattern 过完成度。
 
 ### 2.2 页面层：Land-book / Lapa Ninja / Siteinspire / Awwwards / Pinterest
 
@@ -179,7 +178,7 @@
 3. **拆区块**：Land-book / Lapa Ninja / Siteinspire 找同行业区块 → 拆成 block 清单，只借顺序，不借皮。
 4. **选系统**：按 §2.3 选型矩阵定 1 套（shadcn / Polaris / Carbon / M3 / 纯手写）。
 5. **定 tokens**：颜色（主/强调/中性/状态）、字阶、间距、圆角、层级 → 写进 CSS 变量或 Tailwind theme。
-6. **逐 pattern 查细节**：空/加载/错误/表单校验/OTP/确认弹窗 → 翻 UI Garage 手册 A1–E5。
+6. **逐 pattern 查细节**：空/加载/错误/表单校验/OTP/确认弹窗 → 翻 07 §5 与 15 第4层。
 7. **电商/结账**：过 §2.4 的 10 条 + §6 的结账自检。
 8. **视觉方向**：Dribbble 手册定「1 色 1 字族 1 主视觉」，不照搬 Awwwards 的重动效。
 9. **过自检**：§6 的 Web 自检 18 条，再上线。
@@ -235,7 +234,7 @@
 | `behance-case-study-reference.md` | 项目叙事 / 作品集 | "怎么把项目讲成案例" | 作品集、求职 |
 | `material3.md` / `nng.md` | M3 设计系统 / NN/g 可用性权威 | "官方规范/可用性原理是什么" | 选 M3、做可用性评估时 |
 
-- 固定顺序不变：**Mobbin/流程库定骨架 → 本手册（Web 层）或 UI Garage（pattern 层）→ Dribbble 上视觉 → Behance 包装**。
+- 固定顺序不变：**Mobbin/流程库定骨架 → 本手册（Web 层）或 15（pattern 层）→ Dribbble 上视觉 → Behance 包装**。
 - 视觉基线仍只认 Mobbin 手册 §6（暖白/墨黑/朱橙/圆角 20–26）；本手册**不新增第二套色板**（§3 的配色原则只是约束，不是替代色板）。
 - 本手册里的「shadcn / Polaris / Carbon / M3」是**系统选型**，不是「视觉参考」；选了系统后视觉方向仍归 Dribbble 手册。
 - Page Flows 的录屏、Land-book 的站图、Awwwards 的作品**都有版权**：只能用来学结构与决策，不能直接搬运素材/截图/代码。
